@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c0f">
+  <title>PURINX — Complete Kit</title>
+  <meta name="description" content="PURINX — 音声・動画の文字起こしを、シンプルなデスクトップアプリで。">
+
+  <!-- Payhipの購入ボタン用スクリプト：ページ内で1回だけ読み込みます -->
+  <script type="text/javascript" src="https://payhip.com/payhip.js"></script>
+
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --panel: #17191d;
+      --panel-2: #1d2025;
+      --line: #2b3038;
+      --text: #f4f6f8;
+      --muted: #929ba8;
+      --orange: #ff7438;
+      --blue: #5594ff;
+      --green: #29d6a0;
+      --yellow: #ffc52e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 8%, rgba(67, 112, 190, .13), transparent 34rem),
+        radial-gradient(ellipse at 12% 38%, rgba(255, 116, 56, .07), transparent 30rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(11,12,15,.82);
+      backdrop-filter: blur(16px);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .02em; }
+    /*.brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid rgba(255,116,56,.55); border-radius: 11px;
+      color: var(--orange); background: linear-gradient(145deg,#292019,#141518);
+      font-size: 12px; font-weight: 900; box-shadow: 0 0 24px rgba(255,116,56,.1);
+    }*/
+    .brand-logo{
+    position: relative;
+    top: 3px;
+    }
+    .brand-name { font-size: 19px; }
+    .brand-version { display: block; color: var(--muted); font-size: 11px; font-weight: 500; margin-top: -4px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #b8c0ca; font-size: 13px; }
+    .nav-links a:hover { color: white; }
+    .nav-cta {
+      padding: 10px 17px; border-radius: 9px; color: #111;
+      background: var(--orange); font-weight: 800;
+      transition: transform .2s, filter .2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .hero { padding: 86px 0 76px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 54px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--orange); font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+    .eyebrow:before { content: ""; width: 24px; height: 1px; background: var(--orange); }
+    h1 { margin: 18px 0 18px; font-size: clamp(42px, 6vw, 68px); line-height: 1.08; letter-spacing: -.045em; }
+    h1 span { color: var(--orange); }
+    .lead { max-width: 490px; color: #aeb6c1; font-size: 16px; line-height: 1.95; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 30px; }
+    .secondary-link { color: #c3cad3; font-size: 13px; padding: 12px 4px; }
+    .small-note { margin-top: 15px; color: #747e8b; font-size: 11px; }
+
+    /* Payhipボタン本体。data-theme=blue はPayhip側の表示設定です */
+    .payhip-buy-button {
+      display: inline-flex !important; align-items: center; justify-content: center;
+      min-height: 50px; padding: 0 24px !important; border-radius: 10px !important;
+      background: linear-gradient(135deg, #5594ff, #3478ec) !important;
+      color: #fff !important; border: 1px solid rgba(151,190,255,.45) !important;
+      box-shadow: 0 9px 28px rgba(53,119,235,.22) !important;
+      font-size: 14px !important; font-weight: 800 !important; letter-spacing: .02em;
+      transition: transform .2s, filter .2s;
+    }
+    .payhip-buy-button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .app-window {
+      overflow: hidden; border: 1px solid #343a44; border-radius: 14px;
+      background: #101114; box-shadow: 0 28px 90px rgba(0,0,0,.48), 0 0 0 7px rgba(255,255,255,.018);
+      transform: perspective(1200px) rotateY(-3deg) rotateX(1deg);
+    }
+    .window-bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 13px; background: #1a1c20; border-bottom: 1px solid #292d33; color: #aab1bb; font-size: 10px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #59616d; }
+    .window-title { margin-left: 7px; }
+    .app-body { display: grid; grid-template-columns: 112px 1fr; min-height: 315px; }
+    .app-side { padding: 17px 10px; background: #191b1f; border-right: 1px solid #292d33; }
+    .app-logo { width: 45px; height: 45px; display: grid; place-items: center; border: 1px solid #a56a37; border-radius: 12px; color: #ffbd64; font-size: 10px; font-weight: 900; margin-bottom: 8px; }
+    .app-side strong { font-size: 13px; }
+    .app-side small { display: block; color: #818b99; font-size: 9px; }
+    .side-item { margin-top: 20px; padding: 7px 8px; color: #aeb6c1; font-size: 9px; border-radius: 5px; }
+    .side-item.active { color: white; background: #303238; border-left: 2px solid var(--orange); }
+    .app-main { padding: 20px 18px; }
+    .app-main h3 { margin: 0 0 14px; font-size: 15px; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .stat { padding: 12px; border: 1px solid #30343b; background: #1a1c20; border-top: 2px solid var(--orange); }
+    .stat:nth-child(2) { border-top-color: var(--blue); }
+    .stat:nth-child(3) { border-top-color: var(--green); }
+    .stat label { display: block; color: #929ba8; font-size: 9px; }
+    .stat b { display: block; margin-top: 4px; font-size: 23px; }
+    .stat:nth-child(1) b { color: var(--orange); }
+    .stat:nth-child(2) b { color: var(--blue); }
+    .stat:nth-child(3) b { color: var(--green); }
+    .quick-title { margin: 19px 0 9px; font-size: 11px; font-weight: 800; }
+    .quick { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .quick-card { padding: 13px 8px; border: 1px solid #30343b; background: #1a1c20; text-align: center; }
+    .quick-icon { width: 28px; height: 28px; display: grid; place-items: center; margin: auto auto 7px; background: #35251e; color: var(--orange); font-size: 15px; }
+    .quick-card:nth-child(2) .quick-icon { background: #1e2c43; color: var(--blue); }
+    .quick-card:nth-child(3) .quick-icon { background: #18372e; color: var(--green); }
+    .quick-card b { display: block; font-size: 9px; }
+    .quick-card small { color: #8993a0; font-size: 8px; }
+
+    section { padding: 70px 0; }
+    .section-kicker { color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+    h2 { margin: 8px 0 12px; font-size: clamp(27px,4vw,38px); letter-spacing: -.03em; }
+    .section-lead { max-width: 620px; color: var(--muted); font-size: 14px; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 30px; }
+    .feature { padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg,rgba(31,34,40,.92),rgba(19,21,25,.92)); }
+    .feature-icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 17px; border-radius: 10px; background: rgba(255,116,56,.12); color: var(--orange); font-size: 17px; }
+    .feature:nth-child(2) .feature-icon { background: rgba(85,148,255,.13); color: var(--blue); }
+    .feature:nth-child(3) .feature-icon { background: rgba(41,214,160,.12); color: var(--green); }
+    .feature h3 { margin: 0 0 8px; font-size: 15px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+
+    .purchase { padding: 38px; border: 1px solid #38404b; border-radius: 20px; background: radial-gradient(ellipse at 90% 0%,rgba(85,148,255,.13),transparent 50%), #171a20; display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+    .purchase h2 { margin-top: 5px; }
+    .purchase p { margin: 0; color: var(--muted); font-size: 13px; }
+    .purchase-side { min-width: 205px; text-align: center; }
+    .purchase-side .payhip-buy-button { width: 100%; }
+    .purchase-side small { display: block; margin-top: 10px; color: #7f8996; font-size: 10px; }
+    footer { padding: 28px 0 38px; border-top: 1px solid rgba(255,255,255,.07); color: #737d89; font-size: 11px; }
+    footer .foot { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 42px; padding: 62px 0 45px; }
+      .app-window { transform: none; }
+      .features { grid-template-columns: 1fr; }
+      .purchase { align-items: flex-start; flex-direction: column; padding: 27px; }
+      .purchase-side { width: 100%; text-align: left; }
+      .purchase-side .payhip-buy-button { width: auto; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav { height: 66px; }
+      .nav-links { gap: 13px; font-size: 11px; }
+      .nav-links .nav-cta { padding: 8px 11px; }
+      .hero { padding-top: 48px; }
+      .app-body { grid-template-columns: 82px 1fr; min-height: 275px; }
+      .app-side { padding: 13px 7px; }
+      .app-main { padding: 14px 10px; }
+      .stats { gap: 5px; }
+      .stat { padding: 8px 6px; }
+      .stat b { font-size: 18px; }
+      .quick { gap: 5px; }
+      .quick-card { padding: 10px 4px; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="PURINX ホーム">
+        <img src="icon.png" alt="logo" width="60" height="60" class="brand-logo">
+        <span><span class="brand-name">PURINX</span><span class="brand-version">COMPLETE KIT</span></span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="#features">機能</a>
+        <a href="#about">概要</a>
+        <a class="nav-cta" href="#purchase">ライセンス購入</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">DESKTOP TRANSCRIPTION TOOL</div>
+        <h1>音声を、<br><span>もっとスマート</span>に。</h1>
+        <p class="lead">
+          PURINX 音声・動画ファイルの文字起こしを、
+          ひとつのデスクトップアプリからシンプルに操作できます。
+          必要なファイルを追加して、文字起こしを開始。
+        </p>
+        <div class="hero-actions">
+          <a href="#purchase" class="nav-cta">ライセンスを購入する <span aria-hidden="true">→</span></a>
+          <a class="secondary-link" href="#features">機能を見る ↓</a>
+        </div>
+        <p class="small-note">Windows desktop application · PURINX ver.1.1</p>
+      </div>
+
+      <div class="app-window" aria-label="PURINXアプリ画面イメージ">
+        <div class="window-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="window-title">purinX ver.1.1</span>
+        </div>
+        <div class="app-body">
+          <aside class="app-side">
+            <img src="icon.png" alt="logo" width="60" height="60" class="brand-logo">
+            <strong>purinX</strong><small>ver.1.1</small>
+            <div class="side-item active">ダッシュボード</div>
+            <div class="side-item">文字起こし</div>
+            <div class="side-item">履歴</div>
+            <div class="side-item">参加PC</div>
+            <div class="side-item">ログ</div>
+            <div class="side-item">設定</div>
+          </aside>
+          <div class="app-main">
+            <h3>ダッシュボード</h3>
+            <div class="stats">
+              <div class="stat"><label>文字起こし完了</label><b>0</b></div>
+              <div class="stat"><label>処理した時間</label><b>0.0h</b></div>
+              <div class="stat"><label>文字数</label><b>0</b></div>
+            </div>
+            <div class="quick-title">クイックアクション</div>
+            <div class="quick">
+              <div class="quick-card"><div class="quick-icon">＋</div><b>ファイルを追加</b><small>動画・音声を選択</small></div>
+              <div class="quick-card"><div class="quick-icon">▤</div><b>フォルダを追加</b><small>まとめて追加</small></div>
+              <div class="quick-card"><div class="quick-icon">▶</div><b>文字起こし開始</b><small>処理をスタート</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-kicker">FEATURES</div>
+        <h2>必要な操作を、ひとつの画面に。</h2>
+        <p class="section-lead">PURINXの画面イメージに合わせた、落ち着いたダークUI。毎日の作業を迷わず進められるシンプルな構成です。</p>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">＋</div>
+            <h3>ファイル・フォルダ追加</h3>
+            <p>音声や動画ファイルを選択。フォルダ単位でまとめて追加する操作にも対応しています。</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">▶</div>
+            <h3>文字起こしを開始</h3>
+            <p>追加したファイルを確認して、アプリから文字起こし処理を開始できます。</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">▦</div>
+            <h3>処理状況を確認</h3>
+            <p>ダッシュボードや履歴、参加PC、ログなどから作業状況を確認できます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-kicker">ABOUT PURINX</div>
+        <h2>作業に集中できる、デスクトップツール。</h2>
+        <p class="section-lead">
+          派手すぎないダークカラーをベースに、オレンジ・ブルー・グリーンをアクセントとして配置。
+          PURINXアプリの操作感と統一したデザインで、製品情報と購入導線をまとめました。
+        </p>
+      </div>
+    </section>
+
+    <section id="purchase">
+      <div class="wrap">
+        <div class="purchase">
+          <div>
+            <div class="section-kicker">GET PURINX</div>
+            <h2>ライセンスを購入する</h2>
+            <p>PURINX をご購入いただけます。<br>ボタンを押すとPayhipの購入手続きが開きます。</p>
+          </div>
+          <div class="purchase-side">
+            <!-- Payhipが提供した購入ボタンコード。data-productの値は変更しないでください。 -->
+            <a href="https://payhip.com/b/fsVW1"
+               class="payhip-buy-button"
+               data-theme="blue"
+               data-product="fsVW1">ライセンス購入</a>
+            <small>Secure checkout powered by Payhip</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© PURINX</span>
+      <span>Windows desktop application · ver.1.1</span>
+    </div>
+  </footer>
+</body>
+</html>
